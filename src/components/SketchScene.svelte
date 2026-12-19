@@ -39,7 +39,8 @@
     ? import.meta.env.BASE_URL
     : `${import.meta.env.BASE_URL}/`;
 
-  const imgSrc = $derived(`${baseUrl}seasons/${season}.png`);
+ let usePngFallback = $state(false);
+const imgSrc = $derived(`${baseUrl}seasons/${season}.${usePngFallback ? 'png' : 'gif'}`);
 
   const seasonLabel: Record<Season, string> = {
     spring: 'Xuân Anh Đào',
@@ -55,6 +56,7 @@
 
   $effect(() => {
     void season;
+    usePngFallback = false;
     imgFailed = false;
   });
 
@@ -575,7 +577,10 @@
           src={imgSrc}
           alt={`Minh họa màu nước ${seasonLabel[season]}`}
           decoding="async"
-          onerror={() => (imgFailed = true)}
+        onerror={() => {
+  if (!usePngFallback) usePngFallback = true;
+  else imgFailed = true;
+}}
         />
       </div>
     {:else}
