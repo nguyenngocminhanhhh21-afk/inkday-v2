@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>InkDay — Intro 4 Mùa Đồng Quê (Svelte 5 + Vite)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Quicksand:wght@600;700;800&family=VT323&display=swap" rel="stylesheet" />
+    <!-- Lớp phủ chống nháy giao diện (Zero-FOUC) chạy ngay trước khi JS tải -->
+    <style>
+      #inkday-pre-veil {
+        position: fixed;
+        inset: 0;
+        z-index: 99999;
+        background: #FFF9EE;
+        transition: opacity 0.28s ease;
+        pointer-events: none;
+      }
+      #inkday-pre-veil.done { opacity: 0; }
+    </style>
+  </head>
+  <body>
+    <div id="inkday-pre-veil" aria-hidden="true"></div>
+    <script>
+      (function () {
+        try {
+          var v = document.getElementById('inkday-pre-veil');
+          var px = JSON.parse(localStorage.getItem('inkday_pixel_cfg_v1') || '{}');
+          var hr = new Date().getHours();
+          var isPx = px && (px.mode === 'auto' || px.mode === 'tamagotchi');
+          if (v && isPx) v.style.background = (hr >= 18 || hr < 6) ? '#2C3325' : '#D9B675';
+          setTimeout(function () {
+            var el = document.getElementById('inkday-pre-veil');
+            if (el && el.parentNode) el.parentNode.removeChild(el);
+          }, 2600);
+        } catch (_) {}
+      })();
+    </script>
+    <div id="app"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
